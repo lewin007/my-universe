@@ -1,0 +1,2 @@
+/* Voice files present in this folder (without .mp3). Only these are played. */
+window.VOICES = ["back_hub", "faq_ai", "faq_chkoun", "faq_contact", "faq_iot", "faq_now", "faq_strongest", "free_01", "gesture_off", "gesture_on", "idle_01", "intro_01", "intro_02", "intro_03", "intro_04", "planet_nebula", "planet_orbital", "planet_origin", "planet_project9", "planet_technova", "planet_unknown", "tour_end"];

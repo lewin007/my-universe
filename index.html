@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My Universe — Mohamed Aziz Allegue</title>
+<meta name="description" content="Mohamed Aziz Allegue — IoT & Embedded Systems Engineer. An interactive universe of projects, skills and experiments.">
+<meta property="og:title" content="My Universe — Mohamed Aziz Allegue">
+<meta property="og:description" content="IoT & Embedded Systems Engineer. Explore my projects, skills and experiments as planets in an interactive universe.">
+<meta property="og:image" content="assets/azi/hero.png">
+<meta name="theme-color" content="#05071a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='16' fill='%23ff8a3d'/%3E%3Cellipse cx='32' cy='32' rx='29' ry='8' fill='none' stroke='%2322d3ee' stroke-width='4' transform='rotate(-20 32 32)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="is-intro">
+
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+<div id="labels" aria-hidden="true"></div>
+<div id="vignette" aria-hidden="true"></div>
+
+<!-- Loading / title -->
+<div id="loader">
+  <div class="loader-inner">
+    <div class="loader-azi"><img src="assets/azi/hero.png" alt="Captain Azi" width="150"><div class="loader-ring"></div></div>
+    <p class="loader-kicker">Mohamed Aziz Allegue</p>
+    <h1 class="loader-title">MY UNIVERSE</h1>
+    <p class="loader-tag">I build technology that connects worlds.</p>
+    <button id="enterBtn" class="btn btn-primary" disabled>Loading the universe…</button>
+    <button id="classicFromLoader" class="btn-link">Prefer a classic portfolio? Open it here</button>
+    <p class="loader-hint">Best with sound on 🔊 · Keyboard: ← → to pick a planet, Enter to fly, Esc to return</p>
+  </div>
+</div>
+
+<!-- Top bar -->
+<header id="topbar">
+  <button class="brand" id="brandBtn" aria-label="Back to the hub">
+    <span class="brand-dot"></span><span>MY UNIVERSE</span>
+  </button>
+  <nav class="top-nav" aria-label="Main">
+    <button data-go="hub">Explore</button>
+    <button data-go="origin">About</button>
+    <button data-go="project9">Projects</button>
+    <button data-go="technova">Skills</button>
+    <button data-go="origin" data-tab="journey">Experience</button>
+    <button data-open="contact">Contact</button>
+  </nav>
+  <div class="top-tools">
+    <button id="gestureBtn" class="tool" title="Hand gesture control (optional, uses webcam)" aria-label="Hand gesture control">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11V5.5a1.5 1.5 0 0 1 3 0V10m0-.5V4a1.5 1.5 0 0 1 3 0v6m0-4.5a1.5 1.5 0 0 1 3 0V11m0-2.5a1.5 1.5 0 0 1 3 0V15a7 7 0 0 1-7 7h-1a7 7 0 0 1-5.6-2.8L3.6 15.6a1.6 1.6 0 0 1 2.5-2L7 14.5"/></svg>
+    </button>
+    <button id="musicBtn" class="tool" title="Background music on/off" aria-label="Background music on or off">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path class="slash" d="M3 3l18 18"/></svg>
+    </button>
+    <button id="soundBtn" class="tool" title="Sound on/off" aria-label="Sound on or off">
+      <svg class="ic-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+      <svg class="ic-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>
+    </button>
+    <button id="classicBtn" class="tool tool-text" title="Classic portfolio view">Classic view</button>
+  </div>
+</header>
+
+<!-- Planet dock -->
+<nav id="dock" aria-label="Planets"></nav>
+
+<!-- Captain Azi comms -->
+<section id="comms" aria-label="Captain Azi">
+  <div class="comms-portrait">
+    <div class="portrait-ring"></div>
+    <img id="azi" src="assets/azi/smile.png" alt="Captain Azi, cartoon version of Aziz">
+  </div>
+  <div class="comms-body">
+    <div class="comms-head">
+      <span class="comms-name">CAPTAIN AZI</span>
+      <span class="comms-status"><i></i>transmitting</span>
+      <button id="commsMin" class="comms-min" aria-label="Minimize">–</button>
+    </div>
+    <p id="commsText" aria-hidden="true"></p><p id="commsSr" class="sr-only" aria-live="polite"></p>
+    <div id="commsActions" class="comms-actions"></div>
+  </div>
+</section>
+
+<button id="skipBtn" class="btn btn-ghost">Skip intro ›</button>
+
+<!-- Planet panel -->
+<aside id="panel" aria-label="Planet details" aria-hidden="true" tabindex="-1" inert>
+  <button id="panelClose" class="panel-close" aria-label="Close and return to hub">✕</button>
+  <div id="panelInner"></div>
+</aside>
+
+<!-- Image lightbox -->
+<div id="lightbox" aria-hidden="true" inert><img alt=""><p></p></div>
+
+<!-- Gesture HUD -->
+<div id="gestureHud" aria-live="polite">
+  <div class="g-cam"><video id="cam" playsinline muted></video><canvas id="camDots"></canvas><span class="g-live">● LIVE · on your device only</span></div>
+  <div class="g-state" id="gState">Starting…</div>
+  <ul class="g-legend">
+    <li><i>👆</i>Point = move cursor</li>
+    <li><i>⏳</i>Hold still 1 s = click</li>
+    <li><i>🤏</i>Pinch = quick click</li>
+    <li><i>✊</i>Fist = go back</li>
+  </ul>
+  <div class="g-btns"><button id="gestureGuide" class="btn btn-ghost btn-sm">How it works</button><button id="gestureStop" class="btn btn-ghost btn-sm">Camera off</button></div>
+</div>
+<div id="handCursor" aria-hidden="true">
+  <svg viewBox="0 0 64 64" width="64" height="64"><circle class="hc-bg" cx="32" cy="32" r="26"/><circle class="hc-prog" cx="32" cy="32" r="26"/><circle class="hc-dot" cx="32" cy="32" r="6"/></svg>
+  <span class="hc-label"></span>
+</div>
+<div id="handHint" aria-live="polite"></div>
+
+<!-- Modals -->
+<div id="modal" aria-hidden="true" inert>
+  <div class="modal-card" role="dialog" aria-modal="true">
+    <button class="modal-x" aria-label="Close">✕</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<!-- Classic view -->
+<div id="classic" aria-hidden="true" inert></div>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script src="js/data.js"></script>
+<script src="assets/audio/voices.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
